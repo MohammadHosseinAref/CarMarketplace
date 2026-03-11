@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewData["Title"] = "ListAccessor";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/Snackbar.css" rel="stylesheet" />
+<script src="~/js/Snackbar.js"></script>
+@model List<ACarAccessories>
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <td>نام کاربر</td>
+            <td>عنوان</td>
+            <td>متن</td>
+            <td>تعداد</td>
+            <td>قیمت</td>
+            <td>نوع ماشین</td>
+            <td> مدت اعتبار</td>
+            <td>نوع آگهی</td>
+            <td>نام استان و شهر</td>
+            <td>عکس</td>
+            <td>شماره</td>
+            <td></td>
+        </tr>
+    </thead>
+    <tbody id="listProperty">
+        @foreach (var item in Model)
+        {
+
+            <tr style="font-size:20px" class="carConfirm">
+                <td hidden><input type="number" class="idcar" value="@item.ID_CarAccessories" /> </td>
+                <td>@item.NameUser</td>
+                <td>@item.Title_CarAccessories</td>
+                <td>@item.text_CarAccessories</td>
+                <td>@item.count_CarAccessories</td>
+                <td style="font-size:15px">@item.price</td>
+                <td>@item.type_Car</td>
+                <td style="text-align:left">@item.month_show_CarAccessories</td>
+                <td>@item.Advertisement</td>
+                <td>@item.city_CarAccessories - @item.Provice_CarAccessories</td>
+                <td><img width="40" height="40" alt="" src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ")></td>
+                <td>@item.phoneNumber</td>
+                <td style="padding-right:20px"><button id="btnConfirm" class=" btn btn-primary btn-block">تایید</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+
+    $(function () {
+        $('td').on('click', '#btnConfirm', function () {
+            //var ValueProperty = $(this).closest('tr.carConfirm').find(':input[type="text"].idcar').val();
+            var id_car = $(this).closest('tr.carConfirm').find(':input[type="number"].idcar').val();
+
+            var Rowclick = $(this).closest('tr.carConfirm');
+            console.log(id_car)
+            jQuery.post('/AdminManeger/ConfirmationAccessories', { idCar: id_car },
+                function (value) {
+                    if (value == true) {
+                        Rowclick.remove();
+                        myFunction();
+                    }
+                });
+
+        });
+    });
+</script>
+<div id="snackbar">تایید شد</div>

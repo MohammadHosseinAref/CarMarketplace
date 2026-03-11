@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewData["Title"] = "AddView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    label {
+        color: black;
+    }
+</style>
+@model VM_CarAccessories
+
+<div class="boxed-area blocks-spacer">
+
+    <aside class="span4"></aside>
+    <div>   
+        <form asp-controller="CarAccessories" asp-action="Add" style="text-align:right" enctype="multipart/form-data">
+            <div class="span6">
+                <div class="push-down-10">
+                    <label for="text_carAccessories">عنوان</label>
+                    <input type="text" class="input-block-level" id="text_carAccessories" placeholder="عنوان آگهی"
+                           asp-for="title_CarAccessories" />
+                    <span asp-validation-for="title_CarAccessories"></span>
+                </div>
+
+                <div class="form-check">
+                    <label for="text_carAccessories">متن آگهی</label>
+                    <input type="text" class="input-block-level" id="text_carAccessories" placeholder="متن آگهی"
+                           asp-for="text_CarAccessories" />
+                    <span asp-validation-for="text_CarAccessories"></span>
+                </div>
+                <div class="form-group">
+                    <label for="Cost_carAccessories">تعداد</label>
+                    <input type="number" class="input-block-level" id="Cost_carAccessories" placeholder="تعداد جنس"
+                           asp-for="count_CarAccessories">
+                    <span asp-validation-for="count_CarAccessories"></span>
+                </div>
+                <div class="form-group">
+                    <label for="price_carAccessories"> قیمت: </label>
+                    <input type="number" class="input-block-level" id="Cost_carAccessories" placeholder="قیمت:"
+                           asp-for="price_CarAccessories">
+                    <span asp-validation-for="price_CarAccessories"></span>
+                </div>
+                <div class="form-group">
+                    <label for="Pone_carAccessories">شماره تماس</label>
+                    <input type="number" class="input-block-level" id="Pone_carAccessories" placeholder="این شماره برای تماس مشتریان با شماست"
+                           asp-for="phone_CarAccessories" />
+                    <span asp-validation-for="phone_CarAccessories"></span>
+                </div>
+                <div class="form-group">
+                    <label class="control-label">تصویر کالا</label>
+                    <input id="file1" type="file" asp-for="image_CarAccessories" />
+                </div>
+                <dive class="form-contact">
+                    <img id="imgpreview" width="100" height="100" style="margin-top:20px"
+                         class="img-rounded img-circle" />
+                </dive>
+            </div>
+            <div class="leftsidebar col-sm-4 " dir="rtl">
+                <div class="form-group">
+                    <label for="name_typeCar">نوع ماشین : </label>
+                    <select asp-for="idtypeCar_CarAccessories" class="form-control form-control-lg" id="name_typeCar">
+                        @foreach (var item in ViewBag.TypeCar as List<VM_TypeCar>)
+                        {
+                            <option value="@item.id_typeCar">@item.name_typeCar</option>
+
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name_Advertisement">آگهی  : </label>
+                    <select asp-for="idAdvertisement_CarAccessories" id="name_Advertisement" class="form-control form-control-lg">
+                        @foreach (var item in ViewBag.Advertisement as List<VM_Advertisement>)
+                        {
+                            <option value="@item.id_Advertisement">@item.name_Advertisement</option>
+
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="name_province">استان   : </label>
+                    <select class="form-control form-control-lg" id="name_province">
+                        <option value="0">استان خود را انتخاب کنید</option>
+                        @foreach (var item in ViewBag.Lstprovince as List<VM_province>)
+                        {
+                            <option value="@item.id_province">@item.name_province</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name_city">شهر   : </label>
+                    <select asp-for="idCity_CarAccessories" class="form-control form-control-lg" id="name_city"></select>
+                    <span asp-validation-for="idCity_CarAccessories"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">ذخیره</button>
+        </form>
+    </div>
+</div>
+<script>
+    $(file1).change(function () {
+        $(imgpreview).show();
+        var reader = new FileReader();
+        reader.readAsDataURL(file1.files[0])
+        reader.onloadend = function (e) {
+            imgpreview.src = e.target.result;
+        }
+    })
+
+    $(name_province).change(function () {
+        id_province = $(this).val();
+        jQuery.post('/Cars/getCity', { id: id_province },
+            function (value) {
+                $(name_city).html(value)
+
+            })
+    });
+</script>

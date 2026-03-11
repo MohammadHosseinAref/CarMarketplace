@@ -1,0 +1,194 @@
+﻿
+@{
+    ViewData["Title"] = "ShowDetailsAccessories";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .t {
+        padding-right: 10px;
+        padding-left: 40px;
+        text-transform: uppercase;
+        color: #888;
+        font-size: 25px;
+    }
+
+    .v {
+        text-transform: uppercase;
+        color: black;
+        font-weight: bold;
+        font-size: 15px;
+    }
+</style>
+
+@model List<ACarAccessories>
+<div class="blocks-spacer">
+    <div class="container">
+
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <div class="main-titles lined">
+                    @*<h2 class="title">ماشین ها </h2>*@
+                </div>
+            </div>
+        </div> <!-- /title -->
+
+        <div class="row popup-products blocks-spacer">
+
+            @foreach (var item in Model)
+            {
+                <div class="span5">
+                    <div class="product-preview">
+                        <div class="picture">
+                            <img src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="@item.Title_CarAccessories" width="940" height="940" id="mainPreviewImg">
+                        </div>
+                        <div class="thumbs clearfix">
+                            <div class="thumb active">
+                                <img src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="@item.Title_CarAccessories" width="940" height="940">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="span7">
+                    <div class="product-title" style="text-align:center">
+                        <h1 class="name">@item.Title_CarAccessories</h1>
+                    </div>
+                    <div style="border:30px;background-color:beige;padding:20px" class="product-description">
+                        <p>@item.text_CarAccessories </p>
+                    </div>
+                    <div>
+                        <h1 style="font-size:40px ; text-align:center">تماس با فروشنده </h1>
+                        <p style="text-align:right;padding:20px">
+                            <b class="t" style="font-size:20px ; font-weight:bolder">آدرس: </b>
+                            <span class="v">@item.city_CarAccessories - @item.Provice_CarAccessories</span>
+                            <br>
+                            <b class="t" style="font-size:20px ; font-weight:bolder">تلفن: </b>
+                            <span class="v">@item.phoneNumber</span>
+                            <br>
+                            <b class="t" style="font-size:20px ; font-weight:bolder">قیمت : </b>
+                            <span class="v">@item.price</span>
+                            <br>
+                        </p>
+                    </div>
+                    <span>
+                        @{
+                            List<int> lstId = ViewBag.PurchaseCartId;
+                        }
+
+                        @if (User.Identity.Name != null)
+                        {
+                            <button class="btn buy btn-block btn-success @(lstId.Contains(item.ID_CarAccessories)==true ? "hidden":"") " IdProduct="@item.ID_CarAccessories" id="BtnAddToCart">
+                                اضافه به سبد خرید
+                            </button>
+                            <button id="BtnRemoveToCart" class="btn btn-block btn-danger
+                            @(lstId.Contains(item.ID_CarAccessories)==true ? "" : "hidden" ) "
+                                    IdProduct="@item.ID_CarAccessories">
+                                حذف از سبد خرید
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="Btn_Add_To_Cart btn buy btn-danger" IdProduct="@item.ID_CarAccessories">
+                                وارد سایت شوید
+                            </button>
+                        }
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+<script>
+    $('span').on('click', '#BtnAddToCart', function () {
+        var id = $(this).attr('IdProduct');
+        var inputCount = $(this).closest('div .product').find(':input[type="number"].CountPr');
+        var count = inputCount.val();
+        btn = $(this);
+        jQuery.post('/purchaseCart/AddorRemomePurchaseCart', { idProduct: id, AddOrRemoveCart: 1, countProduct: count }
+            , function (value) {
+
+                $(btn).addClass('hidden');
+                $(btn).next('#BtnRemoveToCart').removeClass('hidden')
+                inputCount.prop('readonly', 'true');
+                inputCount.prop('title', ' شما این کالا را قبلا سفارش داده اید،در سبد خرید میتوانید تعداد آن را تغییر دهید');
+
+                jQuery.post('/purchaseCart/CountPurchaseCart'
+                    , function (value) {
+                        var q = document.getElementById('CountPurchaseCart');
+                        $(q).html(value);
+                    })
+            })
+    })
+    $('span').on('click', '#BtnRemoveToCart', function () {
+        var inputCount = $(this).closest('div .product').find(':input[type="number"].CountPr');
+        var id = $(this).attr('IdProduct');
+        btn = $(this);
+
+        jQuery.post('/purchaseCart/AddorRemomePurchaseCart', { idProduct: id, AddOrRemoveCart: 2 }
+            , function (value) {
+                $(btn).addClass('hidden');
+                $(btn).prev('#BtnAddToCart').removeClass('hidden')
+                inputCount.attr("readonly", false);
+                inputCount.removeAttr('title');
+                inputCount.prop('title', 'تعداد کالا');
+
+                console.log(inputCount);
+
+                inputCount.removeAttr("title");
+                jQuery.post('/purchaseCart/CountPurchaseCart'
+                    , function (value) {
+                        var q = document.getElementById('CountPurchaseCart');
+                        $(q).html(value);
+                    })
+            })
+    })
+
+
+</script>
+
+@if (User.Identity.Name != null)
+{
+    <div class="boxed-area blocks-spacer">
+        <div class="container">
+            <div class="row">
+                <div class="span12">
+                    <div class="main-titles lined">
+                        <h2 class="title">پیشنهادویژه</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row popup-products">
+
+                @foreach (var item in ViewBag.ListHistoryAccessories as List<ACarAccessories>)
+                {
+                    <div class="span4">
+                        <div class="product">
+                            <div class="product-img featured">
+                                <div class="picture">
+                                    <img src=@(item.Img != null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="" width="518" height="358" />
+                                    <span class="learnBtn img-overlay">
+                                        <button id="learnMore" idAccessorCar="@item.ID_CarAccessories" class="btn more btn-primary">توضیحات بیشتر</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+}
+<script>
+    $(function () {
+
+        $('span.learnBtn').on('click', '#learnMore', function () {
+            var id = $(this).attr('idAccessorCar');
+            window.location.href = "/CarAccessories/ShowDetailsAccessories/" + id;
+        })
+    })
+</script>

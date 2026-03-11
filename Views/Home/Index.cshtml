@@ -1,0 +1,320 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container blocks-spacer-last" style="min-height:500px">
+
+    <!--  ==========  -->
+    <!--  = Title =  -->
+    <!--  ==========  -->
+    <div class="row">
+        <div class="span12">
+            <div class="main-titles lined">
+                <div class="arrows">
+                    <a href="#" class="icon-chevron-right" id="brandsRight"></a>
+                    <a href="#" class="icon-chevron-left" id="brandsLeft"></a>
+                </div>
+            </div>
+        </div>
+    </div> <!-- /title -->
+    <!--  ==========  -->
+    <!--  = Logos =  -->
+    <!--  ==========  -->
+    <div class="row">
+        <div class="span12">
+            <div class="brands carouFredSel" data-nav="brands" data-autoplay="true">
+                <img src="~/images/1.png" alt="" width="600" height="600" style="min-height:400px" />
+                <img src="~/images/2.png" alt="" width="600" height="600" style="min-height:400px" />
+            </div>
+        </div>
+    </div> <!-- /logos -->
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="span12">
+        </div>
+    </div>
+
+    <!--  ==========  -->
+    <!--  = Featured Items =  -->
+    <!--  ==========  -->
+    <div class="row featured-items blocks-spacer">
+
+
+        <div class="span12">
+            <!--  ==========  -->
+            <!--  = Carousel =  -->
+            <!--  = Title =  -->
+            <!--  ==========  -->
+            <div class="row">
+                <div class="span12">
+                    <div class="main-titles lined">
+                        <h2 class="title">قطعات یدکی و لوازم جانبی خودرو</h2>
+                    </div>
+                </div>
+            </div> <!-- /title -->
+            <!--  ==========  -->
+            <div class="carouFredSel" data-autoplay="false" data-nav="featuredItems">
+                <div class="slide">
+                    <div class="row">
+                        <!--  = Product =  -->
+                        <!--  ==========  -->
+                        @foreach (var item in ViewBag.LstCarAccessories as List<ACarAccessories>)
+                        {
+                            <div class="span4">
+                                <div class="product">
+                                    <div class="product-img featured">
+                                        <div class="picture">
+                                            <img src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="" width="518" height="358" />
+                                            <span class="img-overlay">
+                                                <a href="/CarAccessories/ShowDetailsAccessories/@item.ID_CarAccessories" class="btn more btn-primary">توضیحات بیشتر</a>
+                                                @{
+                                                    List<int> lstId = ViewBag.PurchaseCartId;
+                                                }
+                                                @if (User.Identity.Name != null)
+                                                {
+                                                    <button class="btn buy btn-success @(lstId.Contains(item.ID_CarAccessories)==true ? "hidden":"") " IdProduct="@item.ID_CarAccessories" id="BtnAddToCart">
+                                                        اضافه به سبد خرید
+                                                    </button>
+                                                    <button id="BtnRemoveToCart" class="btn btn-danger
+                            @(lstId.Contains(item.ID_CarAccessories)==true ? "" : "hidden" ) "
+                                                            IdProduct="@item.ID_CarAccessories">
+                                                        حذف از سبد خرید
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button class="Btn_Add_To_Cart btn buy btn-danger" IdProduct="@item.ID_CarAccessories">
+                                                        وارد سایت شوید
+                                                    </button>
+                                                }
+
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="main-titles">
+                                        @if (User.Identity.Name != null)
+                                        {
+                                            <div>
+                                                <input class="CountPr" title="@(lstId.Contains(item.ID_CarAccessories) == true ? "شما این کالا را قبلا سفارش داده اید،در سبد خرید میتوانید تعداد آن را تغییر دهید" : "تعداد کالا")" type="number" style=" height:20PX" name="name" value="1" min="1" max="@item.count_CarAccessories" />
+                                            </div>
+                                        }
+                                        <h4 class="title">@item.price</h4>
+                                        <h5 class="no-margin">@item.Title_CarAccessories</h5>
+                                        <span style="color:black;font-weight:bold">آدرس :  </span>
+                                        <span style="color:#808080">: @item.city_CarAccessories  استان: @item.Provice_CarAccessories</span>
+
+                                    </div>
+                                    <p class="desc">@item.text_CarAccessories</p>
+
+                                </div>
+                            </div>
+
+                        }
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="boxed-area blocks-spacer">
+    <div class="container">
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <div class="main-titles lined">
+                    <a href="/Cars/ShowCars"><h2 class="title">ماشین ها </h2></a>
+                </div>
+            </div>
+        </div> <!-- /title -->
+
+        <div class="row popup-products blocks-spacer">
+
+
+            <!--  ==========  -->
+            <!--  = Product =  -->
+            @model List<ACar>
+            @foreach (var item in Model)
+            {
+                <div class="span3">
+                    <div class="product">
+                        <div class="product-img">
+                            <div class="picture">
+                                <img src=@(item.ImageCar !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.ImageCar)}" : " ") alt="@item.titleCar" style="min-height:254px ; max-width:540px" />
+                                <div class="img-overlay">
+                                    <a href="/Cars/ShowDetails/@item.id_car" class="btn more btn-primary">توضیحات بیشتر</a>
+                                    <h1>@item.Advertisement</h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+
+                        </div>
+                        <div class="main-titles no-margin">
+                            <h4 class="title">@item.titleCar</h4>
+                            <h5 class="no-margin">@item.cost_car</h5>
+                        </div>
+
+                        <div>
+                            <span style="color:black;font-weight:bold">آدرس :  </span>
+                            <span style="color:#808080">: @item.cityCar  استان: @item.ProviceCar</span>
+                        </div>
+                        <div style="margin-top:20px">
+                            <span style="font-weight:bold;color:black;font-size:15px"> نوع :  </span>
+                            <span style="color:#808080"> @item.Type_Advertisement </span>
+                        </div>
+                    </div>
+                </div> <!-- /product -->
+            }
+            <!--  ==========  -->
+
+            <div class="clearfix"></div>
+
+        </div>
+    </div>
+</div>
+<script>
+    $('span').on('click', '#BtnAddToCart', function () {
+        var id = $(this).attr('IdProduct');
+        var inputCount = $(this).closest('div .product').find(':input[type="number"].CountPr');
+        var count = inputCount.val();
+        btn = $(this);
+        jQuery.post('/purchaseCart/AddorRemomePurchaseCart', { idProduct: id, AddOrRemoveCart: 1, countProduct: count }
+            , function (value) {
+
+                $(btn).addClass('hidden');
+                $(btn).next('#BtnRemoveToCart').removeClass('hidden')
+                inputCount.prop('readonly', 'true');
+                inputCount.prop('title', ' شما این کالا را قبلا سفارش داده اید،در سبد خرید میتوانید تعداد آن را تغییر دهید');
+
+                jQuery.post('/purchaseCart/CountPurchaseCart'
+                    , function (value) {
+                        var q = document.getElementById('CountPurchaseCart');
+                        $(q).html(value);
+                    })
+            })
+    })
+    $('span').on('click', '#BtnRemoveToCart', function () {
+        var inputCount = $(this).closest('div .product').find(':input[type="number"].CountPr');
+        var id = $(this).attr('IdProduct');
+        btn = $(this);
+
+        jQuery.post('/purchaseCart/AddorRemomePurchaseCart', { idProduct: id, AddOrRemoveCart: 2 }
+            , function (value) {
+                $(btn).addClass('hidden');
+                $(btn).prev('#BtnAddToCart').removeClass('hidden')
+                inputCount.attr("readonly", false);
+                inputCount.removeAttr('title');
+                inputCount.prop('title', 'تعداد کالا');
+
+                console.log(inputCount);
+
+                inputCount.removeAttr("title");
+                jQuery.post('/purchaseCart/CountPurchaseCart'
+                    , function (value) {
+                        var q = document.getElementById('CountPurchaseCart');
+                        $(q).html(value);
+                    })
+            })
+    })
+
+
+</script>
+<div class="most-popular blocks-spacer">
+    <div class="container">
+
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <div class="main-titles lined">
+                    <h2 class="title">
+                        افرادی که این آگهی را جستجو کرده اند، موارد زیر را نیز مشاهده کرده اند
+                        (قطعات یدکی و لوازم جانبی خودرو)
+                    </h2>
+                </div>
+            </div>
+        </div> <!-- /title -->
+
+        <div class="row popup-products">
+            @foreach (var item in ViewBag.MoreShowCarAccessor as List<VM_CarCarAccessories>)
+            {
+                <div class="span3">
+                    <div class="product">
+                        <div class="product-img">
+                            <div class="picture">
+                                <img src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="@item.Title" style="min-height:254px ; max-width:540px" />
+                                <div class="img-overlay">
+                                    <a href="/CarAccessories/ShowDetailsAccessories/@item.idCarAccessor" class="btn more btn-primary">توضیحات بیشتر</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="main-titles no-margin">
+                            <h4 class="title">@item.Price</h4>
+                            <h5 class="no-margin">@item.Title</h5>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+<div class="boxed-area blocks-spacer">
+    <div class="container">
+
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <div class="main-titles lined">
+                    <h2 class="title">
+                        افرادی که این آگهی را جستجو کرده اند، موارد زیر را نیز مشاهده کرده اند
+                        (ماشین ها)
+                    </h2>
+                </div>
+            </div>
+        </div> <!-- /title -->
+
+        <div class="row popup-products blocks-spacer">
+
+
+            <!--  ==========  -->
+            <!--  = Product =  -->
+            @foreach (var item in ViewBag.MoreShowCar as List<VM_CarCarAccessories>)
+            {
+                <div class="span3">
+                    <div class="product">
+                        <div class="product-img">
+                            <div class="picture">
+                                <img src=@(item.Img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.Img)}" : " ") alt="@item.Title" style="min-height:254px ; max-width:540px" />
+                                <div class="img-overlay">
+                                    <a href="/Cars/ShowDetails/@item.idCar" class="btn more btn-primary">توضیحات بیشتر</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+
+                        </div>
+                    </div>
+                </div> <!-- /product -->
+            }
+            <!--  ==========  -->
+
+            <div class="clearfix"></div>
+
+        </div>
+    </div>
+</div>

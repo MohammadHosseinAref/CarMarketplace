@@ -1,0 +1,143 @@
+﻿
+@{
+    ViewData["Title"] = "AddViewProperty";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<style>
+    label {
+        color: black;
+    }
+</style>
+@model VM_propertyValue
+
+<div class="boxed-area blocks-spacer">
+
+    <div class="container">
+
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <aside class="span4">
+                    <label>اضافه کردن عنوان</label>
+                    <br />
+                    <label for="text_car">عنوان</label>
+                    <input id="inputValueTitle" type="text" value="" />
+                    <button class="btn btn-success" id="SaveNewTitleValue">ذخیره</button>
+                    <script>
+                        $(function () {
+                            $(SaveNewTitleValue).click(function () {
+                                var valueTitle = $(inputValueTitle);
+                                if (valueTitle.val() == '') {
+                                    valueTitle.after('<span style="color:red;font-size:12px">لطفا مقداری را وارد کنید</span>')
+                                } else {
+                                    jQuery.post('/PropertyCar/AddPropertyValue', { valueTitle: valueTitle.val() },
+                                        function (value) {
+                                            if (value == true) {
+                                                alert('عنوان شما ثبت شد بعد از تایید مدیر سایت میتوانید به ان مقدار دهید')
+                                                valueTitle.val() = '';
+                                            } else {
+                                                alert('متاسفانه عنوان شما ثبت نشد');
+
+                                            }
+                                        });
+                                }
+                            })
+                        })
+                    </script>
+                </aside>
+            </div>
+            <div>
+
+                    <div class="span6">
+
+                        <div id="divLoading" hidden>
+                            <img src="~/images/gifLoading.gif" width="30" height="30" />
+                        </div>
+                        <div class="input-block-level">
+                            <label for="name_typeCar">ماشین : </label>
+                            <select class="input-block-level" id="car">
+                                <option value="0">لطفا ماشینی که میخواهید مخصات آن را وارد کنید انتخاب کنید</option>
+                                @foreach (var item in ViewBag.carName as List<VM_Car_name_id>)
+                                {
+                                    <option value="@item.idCar">@item.name_car</option>
+
+                                }
+                            </select>
+                        </div>
+                        <table class="table table-bordered">
+
+                            <thead>
+                            </thead>
+                            <tbody id="listProperty"></tbody>
+                        </table>
+                    </div>
+                    <div class="span6" style="margin-top:70px">
+                        <table class="table table-bordered rtl" id="AddedPropertyList">
+
+                            <tbody id="lst"></tbody>
+
+                        </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var id_car = 0
+    $(car).change(function () {
+        id_car = $(this).val();
+        $(divLoading).removeAttr('hidden')
+        jQuery.post('/PropertyCar/ListPropertyCar', { idcar: id_car },
+            function (value) {
+                $(AddedPropertyList).html(value)
+                $(divLoading).attr("hidden", true)
+
+            });
+
+
+        jQuery.post('/PropertyCar/listProperty', { idCar: id_car },
+            function (value) {
+                $(listProperty).html(value)
+
+                $('td').on('click', '#btnProperty', function () {
+                    var ValueProperty = $(this).closest('tr.property').find(':input[type="text"].txt_value_property').val();
+                    var id_property = $(this).closest('tr.property').find(':input[type="number"].idproperty').val();
+                    var Rowclick = $(this).closest('tr.property');
+
+                    if (ValueProperty == '') {
+                        var inputval = $(this).closest('tr.property').find(':input[type="text"].txt_value_property');
+                        inputval.after('<span style="color:red;font-size:12px">لطفا مقداری را وارد کنید</span>')
+
+                    }
+                    else {
+
+                        console.log('va')
+                        console.log(ValueProperty)
+                        jQuery.post('/PropertyCar/addproperty',
+                            {
+                                value: ValueProperty, id_property: id_property, id_car: id_car
+                            },
+                            function (value) {
+                                if (value == true) {
+                                    Rowclick.remove();
+                                    jQuery.post('/PropertyCar/listpropertycar', { idCar: id_car },
+                                        function (valueprop) {
+                                            $(AddedPropertyList).html(valueprop)
+                                        });
+                                }
+
+                            })
+
+                    }//end else
+                });
+            });
+    });
+
+</script>
+
+

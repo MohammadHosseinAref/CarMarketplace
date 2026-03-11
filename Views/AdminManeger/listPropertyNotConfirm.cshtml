@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewData["Title"] = "listPropertyNotConfirm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<link href="~/css/Snackbar.css" rel="stylesheet" />
+<script src="~/js/Snackbar.js"></script>
+@model List<VM_property>
+<table class="table table-bordered" >
+
+    <thead>
+        <tr>
+            <td>عنوان</td>
+            <td></td>
+        </tr>
+    </thead>
+    <tbody id="listProperty" >
+        @foreach (var item in Model)
+        {
+
+            <tr style="font-size:20px" class="carConfirm">
+                <td hidden><input type="number" class="idcar" value="@item.id_propery" /> </td>
+                <td>@item.name_property</td>
+                <td style="padding-right:20px;width:100px"><button id="btnConfirm" class="btn  btn-sm btn-primary btn-block" >تایید</button></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<script>
+
+    $(function () {
+        $('td').on('click', '#btnConfirm', function () {
+            //var ValueProperty = $(this).closest('tr.carConfirm').find(':input[type="text"].idcar').val();
+            var id_car = $(this).closest('tr.carConfirm').find(':input[type="number"].idcar').val();
+
+            var Rowclick = $(this).closest('tr.carConfirm');
+            console.log(id_car)
+            jQuery.post('/AdminManeger/ConfirmationTitleProperty', { idCar: id_car },
+                function (value) {
+                    if (value == true) {
+                        Rowclick.remove();
+                        myFunction();
+                    }
+                });
+
+        });
+    });
+</script>
+<div id="snackbar">تایید شد</div>

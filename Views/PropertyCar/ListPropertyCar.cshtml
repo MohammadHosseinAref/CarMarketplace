@@ -1,0 +1,16 @@
+﻿@{
+    Layout = null;
+}
+@model List<ApropertyCar>
+<tr>
+    <th style="font-size:25px;text-align:right;font-weight:bold">عنوان</th>
+    <th style="font-size:25px; text-align:right;font-weight:bold" >مقدار</th>
+</tr>
+@foreach (var itemProperty in Model)
+{
+    <tr>
+        <td style="font-size:25px ; color:black">@itemProperty.title</td>
+        <td style="font-size:25px ; color:black">@itemProperty.value</td>
+    </tr>
+
+}

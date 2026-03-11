@@ -1,0 +1,295 @@
+﻿
+@{
+    ViewData["Title"] = "ListPurchaseCart";
+    Layout = null;// "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .remove :hover {
+        cursor: help;
+    }
+</style>
+@model List<APurchaseCart>
+
+
+
+<!DOCTYPE html>
+<!--[if lt IE 8]>      <html class="no-js lt-ie10 lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie10 lt-ie9"> <![endif]-->
+<!--[if IE 9]>         <html class="no-js lt-ie10"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js">
+<!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <title>Webmarket HTML Template - Checkout Step 1</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="acdev">
+
+    <!--  Google Fonts  -->
+    <link href='http://fonts.googleapis.com/css?family=Pacifico|Open+Sans:400,700,400italic,700italic&amp;subset=latin,latin-ext,greek' rel='stylesheet' type='text/css'>
+
+    <!-- Twitter Bootstrap -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <link href="~/Layout/stylesheets/bootstrap.css" rel="stylesheet">
+    <link href="~/Layout/stylesheets/responsive.css" rel="stylesheet">
+    <!-- Slider Revolution -->
+    <link rel="stylesheet" href="~/Layout/js/rs-plugin/css/settings.css" type="text/css" />
+    <!-- jQuery UI -->
+    <link rel="stylesheet" href="~/Layout/js/jquery-ui-1.10.3/css/smoothness/jquery-ui-1.10.3.custom.min.css" type="text/css" />
+    <!-- PrettyPhoto -->
+    <link rel="stylesheet" href="~/Layout/js/prettyphoto/css/prettyPhoto.css" type="text/css" />
+    <!-- main styles -->
+
+    <link href="~/Layout/stylesheets/main.css" rel="stylesheet">
+
+
+
+    <!-- Modernizr -->
+    <script src="~/Layout/js/modernizr.custom.56918.js"></script>
+
+    <!-- Fav and touch icons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="~/Layout/images/apple-touch/144.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="~/Layout/images/apple-touch/114.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="~/Layout/images/apple-touch/72.png">
+    <link rel="apple-touch-icon-precomposed" href="~/Layout/images/apple-touch/57.png">
+    <link rel="shortcut icon" href="~/Layout/images/apple-touch/57.png">
+</head>
+
+
+<body class=" checkout-page">
+
+    <div class="master-wrapper">
+
+
+
+        <div class="container">
+            <div class="row">
+
+                <!--  ==========  -->
+                <!--  = Main content =  -->
+                <!--  ==========  -->
+                <section class="span12">
+
+                    <div class="checkout-container">
+                        <div class="row">
+                            <div class="span10 offset1">
+
+                                <!--  ==========  -->
+                                <!--  = Header =  -->
+                                <!--  ==========  -->
+                                <header>
+                                    <div class="row">
+                                        <div class="span2">
+                                            <a href="/home/index"><img src="~/Layout/images/logo-bw.png" alt="Webmarket Logo" width="48" height="48" /></a>
+                                        </div>
+                                        <div class="span6">
+                                            <div class="center-align">
+                                                <h1><span class="light">بازبینی</span> سبد خرید</h1>
+                                            </div>
+                                        </div>
+                                        <div class="span2">
+                                            <div class="right-align">
+                                                <img src="~/Layout/images/buttons/security.jpg" alt="Security Sign" width="92" height="65" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </header>
+
+
+                                <table class="table table-items">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="2">آیتم</th>
+                                            <th><div class="align-center">تعداد</div></th>
+                                            <th><div class="align-right">قیمت</div></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td class="image"><img src=@(item.img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.img)}" : " ") alt="@item.title_CarAccessories" width="124" height="124" /></td>
+                                                <td class="desc">
+                                                    @item.title_CarAccessories &nbsp;
+                                                    <span id="BtnRemoveToCart" IdProduct="@item.id_CarAccessories" title="حذف از سبد" class="icon-remove"></span> @*icon-remove-sign*@
+                                                </td>
+                                                <td class="qty">
+                                                    <input purchaseCartId="@item.id_CarAccessories" type="number" step="1" style="width:60px"
+                                                           id="CountProduct" class="tiny-size" value="@item.count_CarAccessoriesRequestUser" min="1" max="@item.countAll_CarAccessories">
+                                                </td>
+                                                <td class="price">
+                                                    @item.price_CarAccessories
+                                                </td>
+                                            </tr>
+                                        }
+                                        <tr>
+                                            <td class="stronger">جمع کل :</td>
+                                            <td class="stronger"><div class="size-16 align-right" id="Totalprice">0</div></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <hr />
+
+                                <p class="right-align">
+                                    در مرحله بعدی شما آدرس ارسال را انتخاب خواهید کرد. &nbsp; &nbsp;
+                                    <a href="checkout-step-2.html" class="btn btn-primary higher bold">ادامه</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </section> <!-- /main content -->
+
+            </div>
+        </div> <!-- /container -->
+
+
+
+
+    </div> <!-- end of master-wrapper -->
+    <!--  ==========  -->
+    <!--  = JavaScript =  -->
+    <!--  ==========  -->
+    <!--  = FB =  -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script>
+        $(function () {
+                jQuery.post('/purchaseCart/GetTotalPrice'
+                    , function (value) {
+                        $(Totalprice).html(value);
+                    })
+            $('td').on('change', '#CountProduct', function () {
+                var purchaseCartId = $(this).attr('purchaseCartId');
+                console.log(purchaseCartId)
+                var count = $(this).val();
+                jQuery.post('/purchaseCart/EditpurchaseCartCount', { idpurchasecart: purchaseCartId, coundproduct: count }
+                    , function (value) {
+                        //alert(value)
+                        $(Totalprice).html(value);
+
+                    })
+            })
+
+
+            $('td').on('click', '#BtnRemoveToCart', function () {
+                var id = $(this).attr('IdProduct');
+         
+                //AddorRemomePurchaseCart
+                var RowClickRemove = $(this).closest('tr');;
+                //     console.log(A)
+                jQuery.post('/purchaseCart/AddorRemomePurchaseCart', { idProduct: id, AddOrRemoveCart: 3 }
+                    , function (value) {
+                        console.log(value)
+                        if (value == true) {
+                            RowClickRemove.remove();
+                            jQuery.post('/purchaseCart/GetTotalPrice'
+                                , function (value) {
+                                    $(Totalprice).html(value);
+                                })
+                        }
+                    })
+            })
+        })
+    </script>
+    <div id="fb-root"></div>
+    <script>
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=126780447403102";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));</script>
+
+
+    <!--  = jQuery - CDN with local fallback =  -->
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        if (typeof jQuery == 'undefined') {
+            document.write('<script src="~/Layout/js/jquery.min.js"><\/script>');
+        }
+    </script>
+
+    <!--  = _ =  -->
+    <script src="~/Layout/js/underscore/underscore-min.js" type="text/javascript"></script>
+
+    <!--  = Bootstrap =  -->
+    <script src="~/Layout/js/bootstrap.min.js" type="text/javascript"></script>
+
+    <!--  = Slider Revolution =  -->
+    <script src="~/Layout/js/rs-plugin/pluginsources/jquery.themepunch.plugins.min.js" type="text/javascript"></script>
+    <script src="~/Layout/js/rs-plugin/js/jquery.themepunch.revolution.min.js" type="text/javascript"></script>
+
+    <!--  = CarouFredSel =  -->
+    <script src="~/Layout/js/jquery.carouFredSel-6.2.1-packed.js" type="text/javascript"></script>
+
+    <!--  = jQuery UI =  -->
+    <script src="~/Layout/js/jquery-ui-1.10.3/js/jquery-ui-1.10.3.custom.min.js" type="text/javascript"></script>
+    <script src="~/Layout/js/jquery-ui-1.10.3/touch-fix.min.js" type="text/javascript"></script>
+
+    <!--  = Isotope =  -->
+    <script src="~/Layout/js/isotope/jquery.isotope.min.js" type="text/javascript"></script>
+
+    <!--  = Tour =  -->
+    <script src="~/Layout/js/bootstrap-tour/build/js/bootstrap-tour.min.js" type="text/javascript"></script>
+
+    <!--  = PrettyPhoto =  -->
+    <script src="~/Layout/js/prettyphoto/js/jquery.prettyPhoto.js" type="text/javascript"></script>
+
+    <!--  = Google Maps API =  -->
+    <script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=false"></script>
+    <script type="text/javascript" src="~/Layout/js/goMap/js/jquery.gomap-1.3.2.min.js"></script>
+
+    <!--  = Custom JS =  -->
+    <script src="~/Layout/js/custom.js" type="text/javascript"></script>
+
+</body>
+</html>
+
+
+
+@*<table class="table table-bordered" dir="rtl" style="text-align:center">
+
+        <thead>
+            <tr>
+                <td>عنوان</td>
+                <td>قیمت</td>
+                <td>عکس</td>
+                <td>تعداد</td>
+                <td> حذف </td>
+            </tr>
+        </thead>
+        <tbody id="listProperty">
+            @foreach (var item in Model)
+            {
+                <tr style="font-size:20px" class="carConfirm">
+                    <td>
+                        @item.title_CarAccessories &nbsp;&nbsp;&nbsp;
+                    </td>
+                    <td>@item.price_CarAccessories</td>
+                    <td><img width="40" height="40" alt="" src=@(item.img !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.img)}" : " ")></td>
+                    <td><input purchaseCartId="@item.id_CarAccessories" id="CountProduct" value="@item.count_CarAccessoriesRequestUser" max="@item.countAll_CarAccessories" min="1" class="input-sm" type="number" /> </td>
+                    <td style="width:40px" class="remove">
+                        <span id="BtnRemoveToCart" title="حذف از سبد" IdProduct="@item.id_CarAccessories">
+                            <img src="~/Layout/images/header_arrow.png" />
+                        </span>
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td class="stronger">جمع کل :</td>
+                <td class="stronger"><div class="size-16 align-right" id="Totalprice">@(ViewBag.TotalPrice != null ? ViewBag.TotalPrice : "0")</div></td>
+            </tr>
+        </tbody>
+    </table>
+    <div id="divLoading" hidden dir="rtl">
+        <img src="~/images/gifLoading.gif" width="30" height="30" />
+    </div>
+    <div dir="rtl">
+        <button class="btn btn-success">پرداخت</button>
+    </div>*@
+

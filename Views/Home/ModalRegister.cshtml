@@ -1,0 +1,69 @@
+﻿@{
+    Layout = null;
+}
+@model VM_ApplicationUser
+<form id="frmregister" asp-action="Register" asp-controller="Account">
+    <div class="control-group">
+        <label class="control-label hidden shown-ie8" for="inputNameRegister"></label>
+        <div class="controls">
+            <input type="text" class="input-block-level" id="inputNameRegister" placeholder="نام خوانوادگی" asp-for="NameFamily">
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label class="control-label hidden shown-ie8" for="inputEmailRegister"></label>
+        <div class="controls">
+            <input type="email" value="mohammad.aref2011@yahoo.com" class="input-block-level" id="inputEmailRegister" placeholder="ایمیل" asp-for="EmailUser">
+        </div>
+    </div>
+
+    <div class="control-group">
+        <label class="control-label hidden shown-ie8" for="inputEmailRegister"></label>
+        <div class="controls">
+            <input type="number" class="input-block-level" value="09364412060" id="inputPhoneRegister" placeholder="شماره مبایل" asp-for="Phone">
+        </div>
+    </div>
+    <div class="control-group">
+        <label class="control-label hidden shown-ie8" for="inputEmailRegister"></label>
+        <div class="controls">
+            <input type="password" class="input-block-level" value="123456" id="inputPasswordRegister" placeholder="رمز عبور" asp-for="Pass">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-danger input-block-level bold higher">
+        ثبت نام
+    </button>
+</form>
+<p class="center-align push-down-0">
+    <a href="#" data-dismiss="modal">رمز عبورتان را فراموش کرده اید؟</a>
+</p>
+@*<form id="frmregister" asp-action="Register" asp-controller="Account">
+        <div class="form-group row">
+            <div class="col-sm-9">
+                <input type="text" class="form-control" id="inputNameRegister" placeholder="نام خوانوادگی" asp-for="NameFamily">
+                <span asp-validation-for="NameFamily"></span>
+            </div>
+            <label class="col-sm-3 col-form-label" for="inputNameRegister"> نام خوانوادگی</label>
+        </div>
+        <div class="form-group row">
+            <div class="col-sm-9">
+                <input type="email"value="mohammad.aref2011@yahoo.com" class="form-control" id="inputEmailRegister" placeholder="ایمیل" asp-for="EmailUser">
+            </div>
+            <label class="col-sm-3 col-form-label" for="inputEmailRegister"> ایمیل</label>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-9">
+                <input type="number" class="form-control" value="09364412060" id="inputPhoneRegister" placeholder="شماره مبایل" asp-for="Phone">
+            </div>
+            <label class="col-sm-3 col-form-label" for="inputPhoneRegister"> شماره تلفن</label>
+        </div>
+        <div class="form-group row">
+            <div class="col-sm-9">
+                <input type="password" class="form-control" value="123456" id="inputPasswordRegister" placeholder="رمز عبور" asp-for="Pass">
+            </div>
+            <label class="col-sm-3 col-form-label" for="inputPasswordRegister">رمز عبور</label>
+        </div>
+        <button type="submit" id="btnsabt" class="btn btn-danger input-block-level bold higher">
+            ثبت نام
+        </button>
+    </form>*@

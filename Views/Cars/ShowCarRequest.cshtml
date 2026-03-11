@@ -1,0 +1,62 @@
+﻿
+@{
+    ViewData["Title"] = "ShowCarRequest";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="blocks-spacer">
+    <div class="container">
+
+        <!--  ==========  -->
+        <!--  = Title =  -->
+        <!--  ==========  -->
+        <div class="row">
+            <div class="span12">
+                <div class="main-titles lined">
+                    @*<h2 class="title">ماشین ها </h2>*@
+                </div>
+            </div>
+        </div> <!-- /title -->
+
+        <div class="row popup-products blocks-spacer">
+
+
+            @model List<ACar>
+                @foreach (var item in Model)
+                {
+                    <div class="span3">
+                        <div class="product">
+                            <div class="product-img">
+                                <div class="picture">
+                                    <img src=@(item.ImageCar !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.ImageCar)}" : " ") alt="@item.titleCar" style="min-height:254px ; max-width:540px" />
+                                    <div class="img-overlay">
+                                        <a href="/Cars/ShowDetails/@item.id_car" class="btn more btn-primary">توضیحات بیشتر</a>
+                                        <h1>@item.Advertisement</h1>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+
+                            </div>
+                            <div class="main-titles no-margin">
+                                <h4 class="title">@item.titleCar</h4>
+                                <h5 class="no-margin">@item.cost_car</h5>
+                            </div>
+
+                            <div>
+                                <span style="color:black;font-weight:bold">آدرس :  </span>
+                                <span style="color:#808080">: @item.cityCar  استان: @item.ProviceCar</span>
+                            </div>
+                            <div style="margin-top:20px">
+                                <span style="font-weight:bold;color:black;font-size:15px"> نوع :  </span>
+                                <span style="color:#808080"> @item.Type_Advertisement </span>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+
+          
+            </div>
+        </div>
+    </div>
+

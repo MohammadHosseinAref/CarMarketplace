@@ -1,0 +1,15 @@
+﻿
+@{
+    Layout = null;
+}
+@model List<VM_property>
+@foreach (var item in Model)
+{
+    <tr style="font-size:20px" class="property">
+        <td hidden><input type="number" class="idproperty" value="@item.id_propery" hidden /> </td>
+        <td style="font-size:20px"><label for="text_car">@item.name_property</label></td>
+        <td style="font-size:20px"><input type="text" class="form-control txt_value_property" id="@item.id_propery" placeholder="مقدار" /></td>
+        <td style="padding-right:20px"><button id="btnProperty" class=" btn btn-primary btn-block">ذخیره</button></td>
+    </tr>
+
+}

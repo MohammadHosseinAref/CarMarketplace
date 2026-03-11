@@ -1,0 +1,117 @@
+﻿
+@{
+    ViewData["Title"] = "ShowDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .t {
+        padding-right: 10px;
+        padding-left: 40px;
+        text-transform: uppercase;
+        color: #888;
+        font-size: 25px;
+    }
+
+    .v {
+        text-transform: uppercase;
+        color: black;
+        font-weight: bold;
+        font-size: 15px;
+    }
+</style>
+
+@model List<ACar>
+@foreach (var item in Model)
+{
+    <div class="container" style="margin-top:30px">
+        <div class="push-up top-equal blocks-spacer">
+
+            <!--  ==========  -->
+            <!--  = Product =  -->
+            <!--  ==========  -->
+            <div class="row blocks-spacer">
+
+                <!--  ==========  -->
+                <!--  = Preview Images =  -->
+                <!--  ==========  -->
+                <div class="span5">
+                    <div class="product-preview">
+                        <div class="picture">
+                            <img src=@(item.ImageCar !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.ImageCar)}" : " ") alt="@item.titleCar" width="940" height="940" id="mainPreviewImg">
+                        </div>
+                        <div class="thumbs clearfix">
+                            <div class="thumb active">
+                                <img src=@(item.ImageCar !=null ? $"data:image/jpeg;base64,{Convert.ToBase64String(item.ImageCar)}" : " ") alt="@item.titleCar" width="940" height="940">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  ==========  -->
+                <!--  = Title and short desc =  -->
+                <!--  ==========  -->
+                <div class="span7">
+                    <div class="product-title" style="text-align:center">
+                        <h1 class="name">@item.titleCar</h1>
+                    </div>
+                    <div style="border:30px;background-color:beige;padding:20px" class="product-description">
+                        <p>@item.textCar </p>
+                    </div>
+                    <div>
+                        <h1 style="font-size:40px ; text-align:center">تماس با فروشنده </h1>
+                        <p style="text-align:right;padding:20px">
+                            <b style="font-size:20px ; font-weight:bolder">آدرس: </b>
+                            <span class="v">@item.cityCar - @item.ProviceCar</span>
+                            <br>
+                            <b style="font-size:20px ; font-weight:bolder">تلفن: </b>
+                            <span class="v">@item.phoneUser</span>
+                            <br>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <table class="table table-striped rtl">
+                    <tr>
+                        <td class="t">نوع ماشین</td>
+                        <td class="v">@item.Type_Car</td>
+                    </tr>
+                    <tr>
+                        <td class="t">آگهی</td>
+                        <td class="v">@item.Advertisement</td>
+                    </tr>
+                    <tr>
+                        <td class="t">تاریخ ثبت آگهی</td>
+                        <td class="v">@item.dateAdvertisement</td>
+                    </tr>
+
+                    <tr>
+                        <td class="t">سال ساخت</td>
+                        <td class="v">@item.yeasr_car</td>
+                    </tr>
+                    <tr>
+                        <td class="t">نوع آگهی</td>
+                        <td class="v">@item.Type_Advertisement</td>
+                    </tr>
+
+                    <tr>
+                        <td class="t">قیمت</td>
+                        <td class="v">@item.cost_car</td>
+                    </tr>
+                </table>
+                <h1 style="font-size:40px ; text-align:center">مشخصات فنی</h1>
+                <table class="table table-striped rtl">
+                    @foreach (var itemProperty in ViewBag.propertyCar as List<ApropertyCar>)
+                    {
+                        <tr>
+                            <td class="t">@itemProperty.title</td>
+                            <td class="v">@itemProperty.value</td>
+                        </tr>
+
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+
+}

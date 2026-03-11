@@ -1,0 +1,24 @@
+﻿@model List<vm_Menu>
+@{
+    Layout = null;
+}
+<li class="dropdown active">
+    <a href="/home/index"> خانه </a>
+</li>
+@foreach (var item in Model)
+{
+    <li><a href="/Cars/ShowCarRequest/@item.ID_menu">@item.title_menu</a></li>
+}
+<li><a href="/CarAccessories/showAll">قطعات یدکی و لوازم جانبی خودرو</a></li>
+@if (User.Identity.Name != null && User.IsInRole("admin"))
+{
+    <li><a href="/AdminManeger/Index">پنل مدیریت</a></li>
+
+}
+@if (User.Identity.Name != null && !User.IsInRole("admin"))
+{
+    <li><a href="/Cars/Addview">ثبت ماشین</a></li>
+    <li><a href="/PropertyCar/AddViewProperty">ثبت مشخصات ماشین</a></li>
+    <li><a href="/CarAccessories/AddView">ثبت قطعات یدکی و لوازم جانبی خودرو</a></li>
+    <li><a href="/Account/Logout">خروج</a></li>
+}

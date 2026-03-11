@@ -1,0 +1,13 @@
+﻿@{
+    Layout = null;
+
+}
+@model List<VM_City>
+
+<label for="name_city">شهر   : </label>
+<option>شهر را انتخاب کنید</option>
+@foreach (var item in Model)
+{
+    <option value="@item.id_City">@item.name_City</option>
+
+}
